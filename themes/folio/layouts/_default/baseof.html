@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="{{ site.Language.LanguageCode }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ site.Title }}</title>
+  <meta name="description" content="{{ .Description | default site.Params.description }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta property="og:title" content="{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ site.Title }}">
+  <meta property="og:description" content="{{ .Description | default site.Params.description }}">
+  <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
+  {{ with .OutputFormats.Get "RSS" }}<link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ site.Title }}">{{ end }}
+  {{ if .IsHome }}
+  {{ $sameAs := slice }}
+  {{ range site.Params.profiles }}{{ with . }}{{ $sameAs = $sameAs | append . }}{{ end }}{{ end }}
+  {{ $person := dict "@context" "https://schema.org" "@type" "Person" "name" site.Title "url" site.Home.Permalink "jobTitle" site.Params.role "description" site.Params.description "sameAs" $sameAs }}
+  <script type="application/ld+json">{{ $person | jsonify | safeJS }}</script>
+  {{ end }}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="{{ site.Home.RelPermalink }}" aria-label="Marco Siino, home">Marco <span>Siino.</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>Menu <span aria-hidden="true">☰</span></button>
+      <nav id="main-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          {{ range site.Menus.main }}
+          <li class="nav-item">
+            <a href="{{ .URL }}"{{ if or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }} aria-current="page"{{ end }}>{{ .Name }}</a>
+            {{ if in (slice "Research" "Publications" "Teaching") .Name }}
+            <details class="nav-dropdown">
+              <summary aria-label="{{ .Name }} menu"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m1 3 4 4 4-4"/></svg></summary>
+              <div class="mega">
+                {{ if eq .Name "Research" }}
+                <div class="mega-intro"><p class="eyebrow">Research</p><p>Questions that connect ideas and systems.</p></div>
+                <div class="mega-column"><p class="eyebrow">Explore</p><a href="{{ .URL }}#research-lines">Research lines →</a><a href="{{ .URL }}#academic-roles--collaborations">Roles &amp; collaborations →</a><a href="{{ .URL }}#open-positions">Open positions →</a></div>
+                <div class="mega-column"><p class="eyebrow">In focus</p><a href="{{ "publications/" | relURL }}">Selected research →</a><p class="mega-note">A closer look at published work.</p></div>
+                {{ else if eq .Name "Publications" }}
+                <div class="mega-intro"><p class="eyebrow">Publications</p><p>Ideas in the form of research.</p></div>
+                <div class="mega-column"><p class="eyebrow">Explore</p><a href="{{ .URL }}">All publications →</a>{{ with site.Params.profiles.scholar }}<a href="{{ . }}">Google Scholar ↗</a>{{ end }}{{ with site.Params.profiles.orcid }}<a href="{{ . }}">ORCID ↗</a>{{ end }}</div>
+                <div class="mega-column"><p class="eyebrow">Selected work</p>{{ range first 2 (where (where site.RegularPages "Section" "publications") "Params.featured" true).ByDate.Reverse }}<a href="{{ .RelPermalink }}">{{ .Params.display_title | default .Title }} →</a>{{ end }}</div>
+                {{ else }}
+                <div class="mega-intro"><p class="eyebrow">Teaching</p><p>Sharing ideas. Creating understanding.</p></div>
+                <div class="mega-column"><p class="eyebrow">Explore</p><a href="{{ .URL }}#courses">Courses →</a><a href="{{ .URL }}#seminars--doctoral-teaching">Seminars →</a><a href="{{ .URL }}#materials">Materials →</a></div>
+                <div class="mega-column"><p class="eyebrow">At a glance</p><p class="mega-note">Teaching and academic activities at the University of Catania.</p></div>
+                {{ end }}
+              </div>
+            </details>
+            {{ end }}
+          </li>
+          {{ end }}
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">{{ block "main" . }}{{ end }}</main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p>© {{ now.Year }} Marco Siino <span class="footer-divider">/</span> Researcher, educator &amp; more.</p>
+      <div><a href="{{ "about/" | relURL }}">About &amp; contact</a><a href="{{ "updates/" | relURL }}">News</a></div>
+    </div>
+  </footer>
+  <script src="{{ "js/navigation.js" | relURL }}" defer></script>
+</body>
+</html>

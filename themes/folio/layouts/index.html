@@ -1,0 +1,36 @@
+{{ define "main" }}
+<div class="shell">
+  <section class="hero" aria-labelledby="home-title">
+    <div class="hero-copy">
+      <p class="eyebrow">Marco Siino / Researcher · University of Catania</p>
+      <h1 id="home-title">{{ .Params.headline }} — <em>{{ .Params.headline_emphasis }}</em></h1>
+      {{ with .Params.quote }}<p class="hero-quote">“{{ . }}”</p>{{ end }}
+      <div class="hero-intro">{{ .Content }}</div>
+      <div class="hero-actions">
+        <a class="button" href="{{ "research/" | relURL }}">Explore research <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="{{ "about/" | relURL }}">About Marco <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <figure class="portrait-wrap">
+      {{ with site.Params.portrait }}
+        <img class="portrait" src="{{ . | relURL }}" alt="Marco Siino at an academic event" width="800" height="800" fetchpriority="high">
+      {{ else }}
+        <div class="portrait portrait-placeholder" role="img" aria-label="Portrait placeholder"><span class="portrait-monogram">MS</span></div>
+      {{ end }}
+      <figcaption class="portrait-note"><span>Marco Siino</span><span>Research &amp; teaching</span></figcaption>
+      {{ partial "profile-icons.html" . }}
+    </figure>
+  </section>
+
+  {{ partial "featured-work.html" . }}
+
+  <section class="section-block" aria-labelledby="beyond-heading">
+    <div class="section-heading"><div><p class="eyebrow">Beyond the page</p><h2 id="beyond-heading">Different ways of seeing.</h2></div></div>
+    <div class="perspectives">
+      <article class="perspective"><p class="eyebrow">01 / Teaching</p><h3>Sharing knowledge.</h3><p>Courses and seminars at the University of Catania.</p><a class="text-link" href="{{ "teaching/" | relURL }}">Explore teaching <span aria-hidden="true">→</span></a></article>
+      <article class="perspective"><p class="eyebrow">02 / Investing</p><h3>Thinking in time.</h3><p>Decisions, uncertainty, and the long view.</p><a class="text-link" href="{{ "investing/" | relURL }}">Explore investing <span aria-hidden="true">→</span></a></article>
+      <article class="perspective"><p class="eyebrow">03 / Music</p><h3>Creating connections.</h3><p>An archive of past musical work and releases.</p><a class="text-link" href="{{ "music/" | relURL }}">Explore music <span aria-hidden="true">→</span></a></article>
+    </div>
+  </section>
+</div>
+{{ end }}

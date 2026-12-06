@@ -1,0 +1,4 @@
+name = "Folio"
+license = "MIT"
+description = "A lightweight, typography-led academic theme."
+min_version = "0.145.0"

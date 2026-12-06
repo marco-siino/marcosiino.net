@@ -1,0 +1,32 @@
+{{ define "main" }}
+<div class="shell page-shell">
+  <header class="page-header">
+    <p class="eyebrow">MARCO SIINO / {{ upper .Title }}</p>
+    <h1>{{ .Title }}<span class="accent">.</span></h1>
+    {{ with .Description }}<p class="page-deck">{{ . }}</p>{{ end }}
+  </header>
+  <div class="prose">{{ .Content }}</div>
+  {{ if eq .Section "publications" }}
+    {{ $groups := .Pages.GroupByDate "2006" }}
+    {{ if $groups }}
+      <nav class="year-filter" aria-label="Filter publications by year"><span>Browse by year</span>{{ range $groups }}<a href="#year-{{ .Key }}">{{ .Key }}</a>{{ end }}</nav>
+      {{ range $groups }}
+      <section class="list-group" id="year-{{ .Key }}"><h2>{{ .Key }}</h2>
+        {{ range .Pages }}<article class="list-item"><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>{{ with .Params.authors }}<p>{{ delimit . ", " }}</p>{{ end }}{{ with .Params.venue }}<p>{{ . }}</p>{{ end }}</article>{{ end }}
+      </section>
+      {{ end }}
+    {{ else }}<p class="empty-state">Publication details will be added here.</p>{{ end }}
+  {{ else }}
+    {{ if eq .Section "updates" }}
+      {{ with site.Taxonomies.tags }}
+      <nav class="year-filter" aria-label="Browse news by topic"><span>Browse by topic</span>{{ range . }}<a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a>{{ end }}</nav>
+      {{ end }}
+    {{ end }}
+    {{ range .Pages }}
+      <article class="list-item"><p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></p><h2><a href="{{ .RelPermalink }}">{{ .Title }} <span aria-hidden="true">↗</span></a></h2>{{ with .Description }}<p>{{ . }}</p>{{ end }}</article>
+    {{ else }}
+      <p class="empty-state">No news has been published yet. Please check back soon.</p>
+    {{ end }}
+  {{ end }}
+</div>
+{{ end }}

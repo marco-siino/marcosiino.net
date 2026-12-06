@@ -1,0 +1,9 @@
+<aside class="risk-panel" aria-label="Reported eToro risk score">
+  <div class="risk-mark"><span>eToro risk score</span><strong>{{ .Page.Params.risk_score }}</strong></div>
+  <div class="risk-explanation">
+    <p class="eyebrow">Risk / a snapshot</p>
+    <h3>Risk management, not risk elimination.</h3>
+    <p>Score reported on {{ .Page.Params.risk_reported }}; it is not updated automatically and may change. The score is not a guarantee against losses.</p>
+    {{ with site.Params.profiles.etoro }}<a href="{{ . }}">Check the current profile ↗</a>{{ end }}
+  </div>
+</aside>

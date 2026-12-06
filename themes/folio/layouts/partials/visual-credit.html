@@ -1,0 +1,5 @@
+{{ if eq .type "paper" }}
+  {{ .credit }}, from <a href="{{ .source }}">{{ .source_title }}</a>, <a href="{{ .license }}">{{ .license_name }}</a>.
+{{ else }}
+  Conceptual illustration; not a figure or result from the paper.
+{{ end }}

@@ -1,0 +1,11 @@
+{{ $labels := dict "orcid" "ORCID" "scholar" "Google Scholar" "github" "GitHub" "scopus" "Scopus" "unict" "University of Catania" "etoro" "eToro" "x" "X" "linkedin" "LinkedIn" "instagram" "Instagram" "facebook" "Facebook" "spotify" "Spotify" "youtube" "YouTube" }}
+<ul class="profile-links">
+  {{ range .keys }}
+    {{ $label := index $labels . }}
+    {{ with index site.Params.profiles . }}
+      <li><a href="{{ . }}" rel="me">{{ $label }} <span aria-hidden="true">↗</span></a></li>
+    {{ else }}
+      <li><span class="profile-pending">{{ $label }} <small>URL to be added</small></span></li>
+    {{ end }}
+  {{ end }}
+</ul>

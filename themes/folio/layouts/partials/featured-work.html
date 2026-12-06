@@ -1,0 +1,30 @@
+{{ $papers := first 3 (where (where site.RegularPages "Section" "publications") "Params.featured" true).ByDate.Reverse }}
+{{ with $papers }}
+<section class="section-block papers-section" aria-labelledby="papers-heading">
+  <div class="section-heading">
+    <div><p class="eyebrow">SELECTED RESEARCH</p><h2 id="papers-heading">Ideas in <em>focus.</em></h2></div>
+    <div class="section-aside"><p>A closer look at work across intelligent systems, signals, and language.</p><a class="text-link" href="{{ "publications/" | relURL }}">All publications <span aria-hidden="true">→</span></a></div>
+  </div>
+  <div class="work-grid">
+    {{ range . }}
+    {{ $paper := . }}
+    <article class="work-card">
+      {{ with .Params.visual }}
+      <figure class="work-figure">
+        <a class="work-image-link{{ if eq .type "paper" }} paper-figure{{ end }}" href="{{ $paper.RelPermalink }}" aria-label="Read {{ $paper.Title }}">
+          <img src="{{ .src | relURL }}" alt="{{ .alt }}" loading="lazy" decoding="async">
+        </a>
+        <figcaption>{{ partial "visual-credit.html" . }}</figcaption>
+      </figure>
+      {{ end }}
+      <div class="work-copy">
+        <p class="card-index">{{ .Date.Format "2006" }} <span>/</span> {{ .Params.venue }}</p>
+        <h3><a href="{{ .RelPermalink }}">{{ .Params.display_title | default .Title }} <span aria-hidden="true">↗</span></a></h3>
+        {{ with .Params.summary }}<p>{{ . }}</p>{{ end }}
+        <a class="work-link" href="{{ .RelPermalink }}">Explore publication <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

@@ -1,0 +1,52 @@
+{{ define "main" }}
+<div class="shell page-shell{{ if eq .Path "/investing" }} investing-page{{ end }}">
+  {{ if eq .Path "/investing" }}
+  <header class="investing-hero">
+    <div class="investing-hero-copy">
+      <p class="eyebrow">Marco Siino / Investing</p>
+      <h1>{{ .Params.headline | default .Title }}</h1>
+      {{ with .Params.lead }}<p class="investing-lead">{{ . }}</p>{{ end }}
+      {{ with site.Params.profiles.etoro }}<a class="investing-profile-link" href="{{ . }}" rel="me"><span><span class="investing-platform">eToro</span><small>Popular Investor</small></span><span>View profile ↗</span></a>{{ end }}
+    </div>
+    {{ with .Params.visual }}
+    <figure class="investing-figure">
+      <img src="{{ . | relURL }}" alt="{{ $.Params.visual_alt }}" width="1000" height="800">
+      <figcaption>Conceptual illustration · not investment performance</figcaption>
+    </figure>
+    {{ end }}
+  </header>
+  {{ else }}
+  <header class="page-header{{ if eq .Section "publications" }} publication-header{{ end }}">
+    <p class="eyebrow">{{ if eq .Section "updates" }}NEWS{{ else if eq .Section "publications" }}RESEARCH / PUBLICATION{{ else }}MARCO SIINO / {{ upper .Title }}{{ end }}</p>
+    <h1>{{ .Title }}<span class="accent">.</span></h1>
+    {{ with .Description }}<p class="page-deck">{{ . }}</p>{{ end }}
+    {{ if eq .Section "updates" }}<p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>{{ range .Params.tags }} <span class="meta-separator">/</span> <a href="{{ (printf "tags/%s/" (. | urlize)) | relURL }}">{{ . }}</a>{{ end }}</p>{{ end }}
+    {{ if eq .Section "publications" }}<p class="meta">{{ .Date.Format "2006" }}{{ with .Params.venue }} <span class="meta-separator">/</span> {{ . }}{{ end }}</p>{{ end }}
+  </header>
+  {{ end }}
+  <article class="prose">{{ .Content }}</article>
+  {{ if eq .Section "publications" }}
+    {{ with .Params.visual }}
+    <figure class="publication-figure">
+      <div class="publication-image{{ if eq .type "paper" }} paper-figure{{ end }}"><img src="{{ .src | relURL }}" alt="{{ .alt }}" loading="lazy" decoding="async"></div>
+      <figcaption>{{ partial "visual-credit.html" . }} {{ if eq .type "paper" }}<a href="{{ .src | relURL }}">View figure full size</a>.{{ end }}</figcaption>
+    </figure>
+    {{ end }}
+    <div class="prose publication-details">
+      {{ with .Params.authors }}<p><strong>Authors:</strong> {{ delimit . ", " }}</p>{{ end }}
+      {{ with .Params.venue }}<p><strong>Venue:</strong> {{ . }}</p>{{ end }}
+      {{ with .Params.doi }}<p><strong>DOI:</strong> <a href="https://doi.org/{{ . }}">{{ . }}</a></p>{{ end }}
+      {{ with .Params.url }}<p><a href="{{ . }}">View publication ↗</a></p>{{ end }}
+    </div>
+  {{ end }}
+  {{ if eq .Path "/research" }}{{ partial "featured-work.html" . }}{{ end }}
+  {{ if eq .Path "/about" }}
+    <section class="prose profile-section" id="profiles"><h2>Profiles &amp; contact</h2>
+      <p>Connect through the profiles below. Additional links will be added as they are verified.</p>
+      {{ partial "profiles.html" (dict "keys" (slice "orcid" "scholar" "github" "scopus" "unict" "etoro" "x" "linkedin" "instagram" "facebook" "spotify" "youtube")) }}
+      <h3>Email</h3>
+      {{ with site.Params.email }}<p><a href="mailto:{{ . }}">{{ . }}</a></p>{{ else }}<p>Institutional email to be added.</p>{{ end }}
+    </section>
+  {{ end }}
+</div>
+{{ end }}

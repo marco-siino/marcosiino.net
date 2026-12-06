@@ -1,0 +1,3 @@
+{{ $key := .Get "key" }}
+{{ $label := .Get "label" }}
+{{ with index site.Params.profiles $key }}<a href="{{ . }}" rel="me">{{ $label }} ↗</a>{{ else }}{{ $label }} URL to be added.{{ end }}

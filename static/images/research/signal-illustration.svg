@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600">
+  <defs>
+    <linearGradient id="background" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#1b3645"/><stop offset="1" stop-color="#426c75"/></linearGradient>
+    <linearGradient id="signal" x1="0" x2="1"><stop stop-color="#8ec7c3"/><stop offset=".5" stop-color="#e6d5aa"/><stop offset="1" stop-color="#a1d3cb"/></linearGradient>
+  </defs>
+  <rect width="960" height="600" fill="url(#background)"/>
+  <g fill="none" stroke="#b1ceca" stroke-opacity=".13" stroke-width="1">
+    <path d="M0 120H960M0 240H960M0 360H960M0 480H960M120 0V600M240 0V600M360 0V600M480 0V600M600 0V600M720 0V600M840 0V600"/>
+    <circle cx="480" cy="300" r="205"/><circle cx="480" cy="300" r="150"/>
+  </g>
+  <g fill="none" stroke="url(#signal)" stroke-linecap="round">
+    <path d="M70 300 C128 300 130 276 166 276 S205 338 243 338 S276 244 314 244 S351 370 389 370 S421 191 458 191 S494 411 531 411 S565 222 603 222 S638 354 675 354 S707 259 745 259 S781 323 820 323 S859 300 890 300" stroke-width="5"/>
+    <path d="M70 300 C128 300 130 276 166 276 S205 338 243 338 S276 244 314 244 S351 370 389 370 S421 191 458 191 S494 411 531 411 S565 222 603 222 S638 354 675 354 S707 259 745 259 S781 323 820 323 S859 300 890 300" stroke-width="18" opacity=".12"/>
+  </g>
+  <g fill="#e6d5aa"><circle cx="314" cy="244" r="5"/><circle cx="458" cy="191" r="5"/><circle cx="603" cy="222" r="5"/><circle cx="745" cy="259" r="5"/></g>
+</svg>

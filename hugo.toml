@@ -1,0 +1,61 @@
+baseURL = "https://www.marcosiino.net/"
+languageCode = "en"
+title = "Marco Siino"
+theme = "folio"
+enableRobotsTXT = true
+
+[params]
+  description = "Marco Siino researches artificial intelligence, natural language processing, and intelligent networks."
+  role = "Researcher · ING-INF/05"
+  email = ""
+  portrait = "images/marco-siino.jpg"
+
+[params.profiles]
+  orcid = "https://orcid.org/0000-0002-4453-5352"
+  scholar = "https://scholar.google.com/citations?user=FczJ154AAAAJ&hl=en"
+  github = "https://github.com/marco-siino"
+  scopus = "https://www.scopus.com/authid/detail.uri?authorId=57222092798"
+  unict = "https://www.dieei.unict.it/faculty/marco.siino"
+  etoro = "https://www.etoro.com/people/badjack88"
+  x = ""
+  linkedin = "https://www.linkedin.com/in/marco-siino-51ba1485/"
+  instagram = ""
+  facebook = ""
+  spotify = ""
+  youtube = ""
+
+[taxonomies]
+  tag = "tags"
+
+[[menus.main]]
+  name = "Home"
+  pageRef = "/"
+  weight = 1
+[[menus.main]]
+  name = "Research"
+  pageRef = "/research"
+  weight = 2
+[[menus.main]]
+  name = "Publications"
+  pageRef = "/publications"
+  weight = 3
+[[menus.main]]
+  name = "Teaching"
+  pageRef = "/teaching"
+  weight = 4
+[[menus.main]]
+  name = "Investing"
+  pageRef = "/investing"
+  weight = 5
+[[menus.main]]
+  name = "Music"
+  pageRef = "/music"
+  weight = 6
+[[menus.main]]
+  name = "News"
+  pageRef = "/updates"
+  weight = 7
+[[menus.main]]
+  name = "About"
+  pageRef = "/about"
+  weight = 8
