@@ -30,19 +30,15 @@
         <ul class="nav-list">
           {{ range site.Menus.main }}
           <li class="nav-item">
-            <a href="{{ .URL }}"{{ if or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }} aria-current="page"{{ end }}>{{ .Name }}</a>
-            {{ if in (slice "Research" "Publications" "Teaching") .Name }}
+            <a href="{{ .URL }}"{{ if or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) (and (eq .Name "Research") (eq $.Section "publications")) }} aria-current="page"{{ end }}>{{ .Name }}</a>
+            {{ if in (slice "Research" "Teaching") .Name }}
             <details class="nav-dropdown">
               <summary aria-label="{{ .Name }} menu"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m1 3 4 4 4-4"/></svg></summary>
               <div class="mega">
                 {{ if eq .Name "Research" }}
                 <div class="mega-intro"><p class="eyebrow">Research</p><p>Questions that connect ideas and systems.</p></div>
                 <div class="mega-column"><p class="eyebrow">Explore</p><a href="{{ .URL }}#research-lines">Research lines →</a><a href="{{ .URL }}#academic-roles--collaborations">Roles &amp; collaborations →</a><a href="{{ .URL }}#open-positions">Open positions →</a></div>
-                <div class="mega-column"><p class="eyebrow">In focus</p><a href="{{ "publications/" | relURL }}">Selected research →</a><p class="mega-note">A closer look at published work.</p></div>
-                {{ else if eq .Name "Publications" }}
-                <div class="mega-intro"><p class="eyebrow">Publications</p><p>Ideas in the form of research.</p></div>
-                <div class="mega-column"><p class="eyebrow">Explore</p><a href="{{ .URL }}">All publications →</a>{{ with site.Params.profiles.scholar }}<a href="{{ . }}">Google Scholar ↗</a>{{ end }}{{ with site.Params.profiles.orcid }}<a href="{{ . }}">ORCID ↗</a>{{ end }}</div>
-                <div class="mega-column"><p class="eyebrow">Selected work</p>{{ range first 2 (where (where site.RegularPages "Section" "publications") "Params.featured" true).ByDate.Reverse }}<a href="{{ .RelPermalink }}">{{ .Params.display_title | default .Title }} →</a>{{ end }}</div>
+                <div class="mega-column"><p class="eyebrow">In focus</p><a href="{{ "publications/" | relURL }}">Publications →</a><p class="mega-note">A closer look at published work.</p></div>
                 {{ else }}
                 <div class="mega-intro"><p class="eyebrow">Teaching</p><p>Sharing ideas. Creating understanding.</p></div>
                 <div class="mega-column"><p class="eyebrow">Explore</p><a href="{{ .URL }}#courses">Courses →</a><a href="{{ .URL }}#seminars--doctoral-teaching">Seminars →</a><a href="{{ .URL }}#materials">Materials →</a></div>

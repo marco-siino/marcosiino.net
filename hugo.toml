@@ -36,26 +36,22 @@ enableRobotsTXT = true
   pageRef = "/research"
   weight = 2
 [[menus.main]]
-  name = "Publications"
-  pageRef = "/publications"
-  weight = 3
-[[menus.main]]
   name = "Teaching"
   pageRef = "/teaching"
-  weight = 4
+  weight = 3
 [[menus.main]]
   name = "Investing"
   pageRef = "/investing"
-  weight = 5
+  weight = 4
 [[menus.main]]
   name = "Music"
   pageRef = "/music"
-  weight = 6
+  weight = 5
 [[menus.main]]
   name = "News"
   pageRef = "/updates"
-  weight = 7
+  weight = 6
 [[menus.main]]
   name = "About"
   pageRef = "/about"
-  weight = 8
+  weight = 7
