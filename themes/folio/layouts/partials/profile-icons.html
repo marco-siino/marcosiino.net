@@ -1,12 +1,14 @@
 {{ $profiles := slice
   (dict "key" "linkedin" "label" "LinkedIn" "letters" "in")
+  (dict "key" "x" "label" "X" "letters" "X")
+  (dict "key" "instagram" "label" "Instagram" "letters" "ig")
   (dict "key" "scholar" "label" "Google Scholar" "icon" "scholar")
   (dict "key" "github" "label" "GitHub" "icon" "github")
   (dict "key" "orcid" "label" "ORCID" "letters" "iD")
   (dict "key" "scopus" "label" "Scopus" "letters" "Sc")
   (dict "key" "unict" "label" "University of Catania faculty profile" "icon" "unict")
 }}
-<div class="profile-icons" aria-label="Professional profiles">
+<div class="profile-icons" aria-label="Professional and social profiles">
   {{ range $profiles }}
     {{ $profile := . }}
     {{ with index site.Params.profiles $profile.key }}
