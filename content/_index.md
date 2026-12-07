@@ -5,4 +5,4 @@ headline_emphasis: "connecting the dots."
 quote: "The truth is out there."
 ---
 
-Researcher in Artificial and Network Intelligence at the University of Catania.
+Researcher in Artificial and Network Intelligence at the University of Catania, eToro Pro Investor, and former musician.

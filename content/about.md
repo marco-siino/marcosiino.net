@@ -7,7 +7,7 @@ I am Marco Siino, a researcher in computer engineering (ING-INF/05). My work exp
 
 My academic experience includes a fixed-term research appointment at the University of Catania (2024–2027). I hold a PhD in Information and Communication Technologies from the University of Palermo. In 2026, I obtained the Italian national scientific qualification for associate professor.
 
-My experience also includes teaching, research collaborations, and full-stack software development. Outside academia, I am an eToro Popular Investor and a former musician.
+My experience also includes teaching, research collaborations, and full-stack software development. Outside academia, I am an eToro Pro Investor and a former musician.
 
 ## Academic background
 
