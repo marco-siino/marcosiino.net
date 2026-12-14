@@ -12,8 +12,8 @@ visual:
   credit: "Figure 1 by Ettore Caruso, Marco Siino & Giacomo Morabito (2026)"
   license: "https://creativecommons.org/licenses/by/4.0/"
   license_name: "CC BY 4.0"
+paper_url: "https://arxiv.org/abs/2611.19529"
+paper_link_text: "Read the paper on arXiv"
 ---
 
 Co-authored with Ettore Caruso and Giacomo Morabito, **Ultra-CAN** presents a lightweight blind receiver for chaos-based telemetry and local-seed ranging, bringing integrated sensing and communications to the Internet of Drones.
-
-[Read the preprint on arXiv](https://arxiv.org/abs/2611.19529).

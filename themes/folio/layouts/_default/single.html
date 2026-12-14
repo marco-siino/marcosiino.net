@@ -25,6 +25,30 @@
   </header>
   {{ end }}
   <article class="prose">{{ .Content }}</article>
+  {{ if eq .Section "updates" }}
+    {{ $update := . }}
+    {{ $visuals := slice }}
+    {{ with .Params.visual }}{{ $visuals = $visuals | append . }}{{ end }}
+    {{ with .Params.gallery }}{{ $visuals = $visuals | append . }}{{ end }}
+    {{ with $visuals }}
+    <figure class="update-gallery">
+      <div class="update-gallery-grid">
+        {{ range . }}
+        <a href="{{ $update.Params.visual.source }}" aria-label="Open original post or paper">
+          <img src="{{ .src | relURL }}" alt="{{ .alt }}" loading="lazy" decoding="async">
+        </a>
+        {{ end }}
+      </div>
+      <figcaption>{{ partial "visual-credit.html" $update.Params.visual }}</figcaption>
+    </figure>
+    {{ end }}
+    <nav class="update-links" aria-label="Related links">
+      {{ with .Params.visual }}
+        {{ if eq .type "instagram" }}<a class="work-link" href="{{ .source }}">View Instagram post <span aria-hidden="true">↗</span></a>{{ end }}
+      {{ end }}
+      {{ with .Params.paper_url }}<a class="work-link" href="{{ . }}">{{ $.Params.paper_link_text | default "View paper" }} <span aria-hidden="true">↗</span></a>{{ end }}
+    </nav>
+  {{ end }}
   {{ if eq .Section "publications" }}
     {{ with .Params.visual }}
     <figure class="publication-figure">
