@@ -189,8 +189,8 @@ button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); 
 .portrait-wrap { max-width: 360px; }
 .portrait { aspect-ratio: 4 / 4.7; }
 .portrait-note { color: var(--muted); font-size: 10px; }
-.profile-icons { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 17px; }
-.profile-icons a { display: inline-flex; align-items: center; justify-content: center; width: 39px; height: 39px; border: 1px solid var(--line); border-radius: 50%; text-decoration: none; font-size: 14px; font-weight: 750; letter-spacing: -.05em; }
+.profile-icons { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); align-items: center; gap: 8px; margin-top: 17px; }
+.profile-icons a { display: inline-flex; align-items: center; justify-content: center; width: 100%; max-width: 39px; aspect-ratio: 1; border: 1px solid var(--line); border-radius: 50%; text-decoration: none; font-size: 14px; font-weight: 750; letter-spacing: -.05em; }
 .profile-icons a:hover { border-color: var(--accent); }
 .profile-icons svg { width: 19px; height: 19px; }
 .section-heading h2 { font-size: clamp(36px, 4vw, 54px); }
