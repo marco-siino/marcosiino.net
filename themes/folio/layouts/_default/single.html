@@ -24,7 +24,6 @@
     {{ if eq .Section "publications" }}<p class="meta">{{ .Date.Format "2006" }}{{ with .Params.venue }} <span class="meta-separator">/</span> {{ . }}{{ end }}</p>{{ end }}
   </header>
   {{ end }}
-  <article class="prose">{{ .Content }}</article>
   {{ if eq .Section "updates" }}
     {{ $update := . }}
     {{ $visuals := slice }}
@@ -42,6 +41,9 @@
       <figcaption>{{ partial "visual-credit.html" $update.Params.visual }}</figcaption>
     </figure>
     {{ end }}
+  {{ end }}
+  <article class="prose">{{ .Content }}</article>
+  {{ if eq .Section "updates" }}
     <nav class="update-links" aria-label="Related links">
       {{ with .Params.visual }}
         {{ if eq .type "instagram" }}<a class="work-link" href="{{ .source }}">View Instagram post <span aria-hidden="true">↗</span></a>{{ end }}
