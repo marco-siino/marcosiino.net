@@ -1,5 +1,7 @@
 {{ if eq .type "paper" }}
   {{ .credit }}, from <a href="{{ .source }}">{{ .source_title }}</a>, <a href="{{ .license }}">{{ .license_name }}</a>.
+{{ else if eq .type "instagram" }}
+  Photo by {{ .credit }}, from <a href="{{ .source }}">{{ .source_title }}</a>.
 {{ else }}
   Conceptual illustration; not a figure or result from the paper.
 {{ end }}

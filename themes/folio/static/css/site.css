@@ -50,6 +50,19 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -.035e
 .section-heading h2 em, .beyond-section h2 em { color: var(--accent); font-weight: 400; }
 .section-aside { max-width: 315px; }
 .section-aside p { color: var(--muted); font-size: 14px; }
+.news-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.news-card { display: flex; min-width: 0; flex-direction: column; padding: 24px; border: 1px solid var(--line); }
+.news-figure { margin: -24px -24px 18px; }
+.news-image-link { display: block; overflow: hidden; aspect-ratio: 16 / 10; background: #e6ebea; }
+.news-image-link img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.news-image-link.paper-figure { display: flex; align-items: center; justify-content: center; padding: 16px; background: #fff; }
+.news-image-link.paper-figure img { object-fit: contain; }
+.news-figure figcaption { margin: 8px 24px 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
+.news-card h3 { margin: 18px 0 12px; font-size: clamp(22px, 2.2vw, 29px); line-height: 1.2; }
+.news-card h3 a { text-decoration: none; }
+.news-card h3 span { color: var(--accent); font-family: var(--sans); font-size: 15px; }
+.news-card > p:not(.card-index) { color: var(--muted); font-size: 13px; }
+.news-card .work-link { margin-top: auto; padding-top: 10px; }
 .research-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; border-top: 1px solid var(--line); }
 .research-card { padding: 22px 0 0; }
 .research-card h3 { margin: 40px 0 14px; font-size: 25px; }
@@ -134,6 +147,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -.035e
   .portrait-wrap { justify-self: start; max-width: 420px; }
   .section-block { padding: 55px 0; }
   .section-heading { align-items: start; flex-direction: column; gap: 20px; }
+  .news-grid { grid-template-columns: 1fr; gap: 14px; }
   .research-grid { grid-template-columns: 1fr; gap: 0; }
   .research-card { padding: 22px 0; border-bottom: 1px solid var(--line); }
   .research-card h3 { margin-top: 16px; }

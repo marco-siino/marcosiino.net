@@ -1,0 +1,28 @@
+{{ $updates := first 3 (where site.RegularPages "Section" "updates").ByDate.Reverse }}
+{{ with $updates }}
+<section class="section-block news-section" aria-labelledby="news-heading">
+  <div class="section-heading">
+    <div><p class="eyebrow">LATEST NEWS</p><h2 id="news-heading">Notes from the field.</h2></div>
+    <div class="section-aside"><p>Recent research, conferences, and new work.</p><a class="text-link" href="{{ "updates/" | relURL }}">All news <span aria-hidden="true">→</span></a></div>
+  </div>
+  <div class="news-grid">
+    {{ range $updates }}
+    <article class="news-card">
+      {{ $update := . }}
+      {{ with .Params.visual }}
+      <figure class="news-figure">
+        <a class="news-image-link{{ if eq .type "paper" }} paper-figure{{ end }}" href="{{ $update.RelPermalink }}" aria-label="Read {{ $update.Title }}">
+          <img src="{{ .src | relURL }}" alt="{{ .alt }}" loading="lazy" decoding="async">
+        </a>
+        <figcaption>{{ partial "visual-credit.html" . }}</figcaption>
+      </figure>
+      {{ end }}
+      <p class="card-index"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>{{ with .Params.tags }} <span>/</span> {{ index . 0 }}{{ end }}</p>
+      <h3><a href="{{ .RelPermalink }}">{{ .Title }} <span aria-hidden="true">↗</span></a></h3>
+      {{ with .Description }}<p>{{ . }}</p>{{ end }}
+      <a class="work-link" href="{{ .RelPermalink }}">Read update <span aria-hidden="true">→</span></a>
+    </article>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
